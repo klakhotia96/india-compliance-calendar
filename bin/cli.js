@@ -40,7 +40,7 @@ Examples:
   node bin/cli.js --fy 2026 --category gst,tds
   node bin/cli.js --fy 2026 --category gst --ics gst-fy2026.ics --remind 3
 
-Note: these are standard statutory dates. Due dates are frequently
+Note: dates are standard unless marked as extended. Due dates are frequently
 extended by government notification — always verify on the official
 portal (GST / Income Tax / ESIC) before filing or paying.`;
 
@@ -153,8 +153,10 @@ function main(argv) {
       lastMonth = monthKey;
     }
     console.log(`  ${cal.formatDate(e.date)}  ${e.title} — ${e.period}${e.note ? ` (${e.note})` : ''}`);
+    if (e.notification) console.log(`    Notification: ${e.notification.name} — ${e.notification.url}`);
   }
-  console.log(`\n${events.length} due dates. Standard statutory dates — verify extensions on the official portal.`);
+  const notice = events.some((e) => e.notification) ? 'Includes notified extensions' : 'Standard statutory dates';
+  console.log(`\n${events.length} due dates. ${notice} — verify extensions on the official portal.`);
   return 0;
 }
 

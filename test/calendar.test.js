@@ -120,6 +120,62 @@ test('generateEvents filters by category and date window, sorted', () => {
   assert.deepEqual(all.map((e) => e.date), sorted.map((e) => e.date));
 });
 
+const sampleRule = {
+  id: 'sample', title: 'Sample', category: 'demo',
+  schedule: { type: 'monthly-next', day: 17,
+    exceptions: [{ periodMonth: 11, day: 18, note: 'Recurring exception' }] },
+  source: { name: 'Example rule', url: 'https://example.gov.in/rule' },
+};
+const extension = {
+  ruleId: 'sample', period: 'November 2095',
+  originalDate: '2095-12-18', extendedDate: '2096-02-29',
+  source: { name: 'Example notice', url: 'https://example.gov.in/notice' },
+};
+
+test('one-off extension keeps the original period, source, note and calendar UID', () => {
+  const dataset = { rules: [sampleRule], overrides: [extension] };
+  const events = cal.generateEvents(dataset, { fy: 2095, from: '2095-12-01', to: '2096-02-29' });
+  assert.deepEqual(events.map((e) => e.date), ['2096-01-17', '2096-02-17', '2096-02-29']);
+  const moved = events[2];
+  assert.equal(moved.originalDate, extension.originalDate);
+  assert.equal(moved.period, extension.period);
+  assert.deepEqual(moved.source, sampleRule.source);
+  assert.deepEqual(moved.notification, extension.source);
+  assert.match(moved.note, /Recurring exception/);
+  assert.match(moved.note, /Extended from 2095-12-18/);
+  const ics = cal.toICS([moved]).replace(/\r\n /g, '');
+  assert.match(ics, /UID:sample-2095-12-18@india-compliance-calendar/);
+  assert.match(ics, /DTSTART;VALUE=DATE:20960229/);
+  assert.match(ics, /DTEND;VALUE=DATE:20960301/);
+  assert.ok(ics.includes(extension.source.url));
+  assert.deepEqual(cal.generateEvents(dataset, {
+    fy: 2095, from: '2096-02-29', to: '2096-02-29',
+  }), [moved]);
+});
+
+test('an extension must match the rule, period and original date together', () => {
+  const rules = [sampleRule];
+  const original = cal.generateRuleEvents(sampleRule, 2095);
+  for (const change of [{ ruleId: 'other' }, { period: 'October 2095' }, { originalDate: '2095-12-17' }]) {
+    const overrides = [{ ...extension, ...change }];
+    assert.deepEqual(cal.generateEvents({ rules, overrides }, { fy: 2095 }), original);
+  }
+  assert.deepEqual(cal.generateEvents({ rules }, { fy: 2095 }), original);
+});
+
+test('invalid, non-extending or duplicate notifications are rejected', () => {
+  const generate = (...overrides) => cal.generateEvents({ rules: [sampleRule], overrides }, { fy: 2095 });
+  for (const change of [
+    { originalDate: '2095-11-31' }, { extendedDate: '2096-02-30' },
+    { extendedDate: '2096-2-29' }, { extendedDate: extension.originalDate },
+    { extendedDate: '2095-12-01' }, { source: null },
+    { source: { name: 'Example', url: 'https://example.org/notice' } },
+  ]) {
+    assert.throws(() => generate({ ...extension, ...change }), /override/i);
+  }
+  assert.throws(() => generate(extension, extension), /duplicate override/i);
+});
+
 test('unknown schedule type throws instead of silently dropping a rule', () => {
   assert.throws(() => cal.generateRuleEvents(
     { id: 'bad', title: 'Bad', category: 'gst', schedule: { type: 'weekly' } }, 2026),
