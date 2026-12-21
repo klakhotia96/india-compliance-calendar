@@ -70,6 +70,7 @@
             <h3>${escapeHTML(e.title)}<span class="badge">${escapeHTML(catLabel[e.category] || e.category)}</span></h3>
             <p class="period">For ${escapeHTML(e.period)} · due ${escapeHTML(cal.formatDate(e.date))}</p>
             ${e.note ? `<p class="note">${escapeHTML(e.note)}</p>` : ''}
+            ${e.notification ? `<p class="src">Notification: <a href="${escapeHTML(e.notification.url)}" rel="noopener">${escapeHTML(e.notification.name)}</a></p>` : ''}
             ${e.source ? `<p class="src">Source: <a href="${escapeHTML(e.source.url)}" rel="noopener">${escapeHTML(e.source.name)}</a></p>` : ''}
           </div>
         </article>`;

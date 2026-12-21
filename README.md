@@ -15,7 +15,7 @@ Outlook or Apple Calendar.
 Built for founders, freelancers, accountants and CA students who are tired of
 re-typing the same due dates into a calendar every April.
 
-> ⚠️ **These are the standard statutory due dates.** The government frequently
+> ⚠️ **Dates are standard unless marked as extended.** The government frequently
 > extends specific periods by notification, and applicability varies by
 > turnover, state and scheme. **Always verify on the official portal before
 > filing or paying.** This is a reminder tool, not tax advice.
@@ -80,6 +80,17 @@ const events = cal.generateEvents(data, { fy: 2026, categories: ['gst'] });
 const ics = cal.toICS(events, { remindDaysBefore: 3 });
 ```
 
+### One-off extensions
+
+The optional top-level `overrides` array in `data/rules.json` is empty by
+default. For a verified extension, copy the exact `ruleId`, `period` and
+`date` (as `originalDate`) from the CLI's `--json` output. Add a later
+`extendedDate` (both dates use `YYYY-MM-DD`) and a `source` with the
+notification's `name` and official HTTPS `url` on a `.gov.in` or `.nic.in` site.
+Use one entry per occurrence. The CLI, web app and calendar export show
+the new date with the original date and notification. The recurring rule
+and calendar UID stay unchanged.
+
 ### Tests
 
 ```bash
@@ -112,7 +123,7 @@ to the official notification — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 
-- [ ] One-off extension overrides (notification-based date changes per period)
+- [x] One-off extension overrides (notification-based date changes per period)
 - [ ] More rules: GSTR-9/9C annual return, ITR due dates, tax audit, ROC/MCA
       annual filings (AOC-4, MGT-7), PF ECR, professional tax (state-wise)
 - [ ] State selector that auto-picks the QRMP 22nd/24th category
