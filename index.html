@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Compliance Calendar — GST, TDS & advance-tax due dates</title>
+<meta name="description" content="Free open-source calendar of recurring Indian compliance due dates: GSTR-1, GSTR-3B, QRMP, composition, TDS payment and returns, advance tax and ESI. Preview dates and download an .ics calendar with reminders.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Open source · MIT · No sign-up</p>
+    <h1>India Compliance Calendar</h1>
+    <p class="sub">Recurring GST, TDS, advance-tax and ESI due dates for any financial year — preview them here and download an <strong>.ics</strong> calendar with reminders for Google Calendar, Outlook or Apple Calendar.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card controls" aria-label="Calendar options">
+    <div class="field">
+      <label for="fy">Financial year</label>
+      <select id="fy"></select>
+    </div>
+    <div class="field">
+      <label for="remind">Reminder</label>
+      <select id="remind">
+        <option value="">No reminder</option>
+        <option value="0">9 AM on due date</option>
+        <option value="1">1 day before</option>
+        <option value="3" selected>3 days before</option>
+        <option value="7">7 days before</option>
+      </select>
+    </div>
+    <div class="field grow">
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="e.g. GSTR-3B, TDS, advance tax…">
+    </div>
+    <button id="download" class="primary" type="button">Download .ics</button>
+  </section>
+
+  <section class="card" aria-label="Categories">
+    <h2>Include</h2>
+    <div id="categories" class="chips"></div>
+    <p class="hint">QRMP filers: pick only one of the two quarterly GSTR-3B rules — 22nd or 24th — depending on your state (see the rule notes below). Monthly and quarterly GST categories are alternatives; most businesses need just one set.</p>
+  </section>
+
+  <section aria-label="Due dates">
+    <div class="list-head">
+      <h2 id="list-title">Due dates</h2>
+      <p id="count" class="count"></p>
+    </div>
+    <div id="events"></div>
+    <p id="empty" class="empty" hidden>No due dates match. Try enabling more categories or clearing the search.</p>
+  </section>
+
+  <section class="card disclaimer">
+    <h2>⚠️ Please verify before you rely on a date</h2>
+    <p>These are the <strong>standard statutory due dates</strong>. The government frequently extends specific periods by notification (for example around festivals, portal outages or natural calamities), and some taxpayers have different dates based on turnover, state or scheme. Always confirm on the official portal — <a href="https://www.gst.gov.in/" rel="noopener">GST</a>, <a href="https://www.incometax.gov.in/" rel="noopener">Income Tax</a> or <a href="https://www.esic.gov.in/" rel="noopener">ESIC</a> — before filing or paying. This project is a reminder tool, not tax advice.</p>
+    <p>Every rule in the dataset links to its official source. Found an error or a missing due date? Contributions are welcome — see <code>CONTRIBUTING.md</code> in the repository.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>India Compliance Calendar · Open dataset (<code>data/rules.json</code>) + web app + CLI · MIT License</p>
+</footer>
+
+<script src="lib/calendar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
