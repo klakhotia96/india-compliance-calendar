@@ -1,7 +1,7 @@
 # India Compliance Calendar 🇮🇳
 
-<!-- Replace YOUR-USERNAME after publishing to GitHub -->
-[![CI](https://github.com/YOUR-USERNAME/india-compliance-calendar/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/india-compliance-calendar/actions/workflows/ci.yml)
+<!-- Replace klakhotia96 after publishing to GitHub -->
+[![CI](https://github.com/klakhotia96/india-compliance-calendar/actions/workflows/ci.yml/badge.svg)](https://github.com/klakhotia96/india-compliance-calendar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](package.json)
 
@@ -56,7 +56,7 @@ month/quarter; see `data/rules.json` for exact wording and exceptions.
 Serve the folder with any static server (or deploy to GitHub Pages):
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/india-compliance-calendar.git
+git clone https://github.com/klakhotia96/india-compliance-calendar.git
 cd india-compliance-calendar
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
